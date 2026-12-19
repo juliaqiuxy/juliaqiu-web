@@ -3,8 +3,6 @@ import styled from 'styled-components';
 import chroma from 'chroma-js';
 import Tooltip from '@rc-component/tooltip';
 
-import ZillowIcon from './images/zillow.svg';
-import TruliaIcon from './images/trulia.svg';
 import XIcon from './images/x.svg';
 import NetflixIcon from './images/netflix.svg';
 
@@ -109,16 +107,6 @@ const GreetingText = styled.p`
   }
 `;
 
-const ZillowAnchor = styled.a`
-  color: rgba(0, 106, 255, 1);
-  text-decoration: underline;
-`;
-
-const TruliaAnchor = styled.a`
-  color: #01adbb;
-  text-decoration: underline;
-`;
-
 const XAnchor = styled.a`
   color: var(--juliadev-fg);
   text-decoration: underline;
@@ -158,8 +146,12 @@ const Greeting = () => (
   <Container>
     <DashedRotatedContainer>
       <GreetingText>
-        Hi, I’m Julia. I live in San Francisco and work as an Engineering
-        Manager at
+        Hi, I’m Julia, an engineering leader based in San Francisco. I’m
+        passionate about building products from the ground up and exploring
+        what’s possible with emerging technologies.
+      </GreetingText>
+      <GreetingText>
+        At
         {' '}
         <NetflixAnchor
           href="https://www.netflix.com"
@@ -172,9 +164,9 @@ const Greeting = () => (
           Netflix
         </NetflixAnchor>
         {', '}
-        where I manage a hybrid product and platform team focused on AI driven
-        localization. My team’s mission is to make experiencing Netflix feel
-        immersive and meaningful, no matter what language you speak.
+        I lead a hybrid product and platform engineering team focused on
+        building agentic systems and reimagining how humans and agents work
+        together to deliver localized experiences at a global scale.
       </GreetingText>
       <GreetingText>
         Previously at Netflix, I was the engineering lead for
@@ -194,35 +186,12 @@ const Greeting = () => (
         >
           Netflix House
         </a>
-        , both built from the ground up as new business verticals.
+        , both of which I helped build from the ground up.
       </GreetingText>
       <GreetingText>
-        Before my current company, I spent four years at
-        {' '}
-        <ZillowAnchor
-          href="https://www.zillow.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <CompanyLogoWrapper>
-            <ZillowIcon />
-          </CompanyLogoWrapper>
-          Zillow
-        </ZillowAnchor>
-        {' '}
-        in engineering and lead roles on
-        {' '}
-        <TruliaAnchor
-          href="http://www.trulia.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <CompanyLogoWrapper>
-            <TruliaIcon />
-          </CompanyLogoWrapper>
-          Trulia
-        </TruliaAnchor>
-        , where I shipped multiple products from start to finish.
+        I’m most energized by uncharted territory, where the problems are
+        complex, the possibilities are wide open and we have the opportunity to
+        build something fundamentally different.
       </GreetingText>
 
       <GreetingText>
