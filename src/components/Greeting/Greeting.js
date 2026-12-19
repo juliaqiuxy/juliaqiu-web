@@ -141,6 +141,18 @@ const Greeting = () => (
         I lead a hybrid product and platform engineering team focused on
         developing agentic systems and reimagining how humans and agents work
         together to deliver localized experiences at a global scale.
+        {' '}
+        If that sounds exciting, I’m currently
+        {' '}
+        <a
+          href="https://explore.jobs.netflix.net/careers/job/790318313236"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          hiring a Software Engineer
+        </a>
+        {' '}
+        to join us.
       </GreetingText>
       <GreetingText>
         I’m most energized by uncharted territory, where the problems are
