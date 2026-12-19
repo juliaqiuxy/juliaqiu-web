@@ -120,9 +120,9 @@ const Greeting = () => (
   <Container>
     <DashedRotatedContainer>
       <GreetingText>
-        Hi, I’m Julia, an engineering leader based in San Francisco. I’m
-        passionate about building products from the ground up and exploring
-        what’s possible with emerging technologies.
+        Hi, I’m Julia, an engineering leader based in San Francisco. I love
+        the messy, exhilarating work of turning a bold idea into something real
+        and getting it into people’s hands.
       </GreetingText>
       <GreetingText>
         At
