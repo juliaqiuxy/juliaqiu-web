@@ -1,45 +1,21 @@
 import React from 'react';
 import styled from 'styled-components';
-import chroma from 'chroma-js';
 import Tooltip from '@rc-component/tooltip';
 
 import XIcon from './images/x.svg';
 import NetflixIcon from './images/netflix.svg';
 
-const gradient = chroma
-  .scale(['#006AFF', '#00ADBB', '#E50914'])
-  .mode('lch')
-  .colors(10);
-
-const reversedGradient = chroma
-  .scale(['#E50914', '#00ADBB', '#006AFF'])
-  .mode('lch')
-  .colors(10);
-
-const gradientKeyframeRules = [
-  ...gradient.map(
-    (color, ii) => `
-    ${ii * 5}% {
-      background-image: 
-        linear-gradient(to right, ${color} 50%, transparent 50%), 
-        linear-gradient(to right, ${color} 50%, transparent 50%), 
-        linear-gradient(to bottom, ${color} 50%, transparent 50%), 
-        linear-gradient(to bottom, ${color} 50%, transparent 50%);
-    }
-  `,
-  ),
-  ...reversedGradient.map(
-    (color, ii) => `
-  ${ii * 5 + 50}% {
-    background-image: 
-      linear-gradient(to right, ${color} 50%, transparent 50%), 
-      linear-gradient(to right, ${color} 50%, transparent 50%), 
-      linear-gradient(to bottom, ${color} 50%, transparent 50%), 
-      linear-gradient(to bottom, ${color} 50%, transparent 50%);
-  }
-`,
-  ),
-];
+const netflixIdentGradient = `
+  #0071eb 0%,
+  #2d46ff 12%,
+  #5b2eff 24%,
+  #b81dda 36%,
+  #f6127a 48%,
+  #e50914 62%,
+  #ff3d57 74%,
+  #ff6b00 87%,
+  #ffd60a 100%
+`;
 
 const Container = styled.div`
   margin-top: 2pc;
@@ -59,33 +35,31 @@ const Container = styled.div`
 `;
 
 const DashedRotatedContainer = styled.div`
-  background-image: linear-gradient(
-      to right,
-      ${gradient[0]} 50%,
-      transparent 50%
-    ),
-    linear-gradient(to right, ${gradient[0]} 50%, transparent 50%),
-    linear-gradient(to bottom, ${gradient[0]} 50%, transparent 50%),
-    linear-gradient(to bottom, ${gradient[0]} 50%, transparent 50%);
-  background-position: left top, left bottom, left top, right top;
-  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-  background-size: 20px 1px, 20px 1px, 1px 20px, 1px 20px;
+  background-image:
+    linear-gradient(to right, ${netflixIdentGradient}),
+    linear-gradient(to left, ${netflixIdentGradient}),
+    linear-gradient(to bottom, ${netflixIdentGradient}),
+    linear-gradient(to top, ${netflixIdentGradient});
+  background-position: 0% 0%, 100% 100%, 0% 100%, 100% 0%;
+  background-repeat: no-repeat;
+  background-size: 300% 2px, 300% 2px, 2px 300%, 2px 300%;
 
   padding: 16px;
 
-  animation-name: borderColor;
-  animation-duration: 20s;
+  animation-name: identStreaks;
+  animation-duration: 8s;
   animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
   animation-iteration-count: infinite;
-  animation-direction: alternate;
 
   @media only screen and (min-width: 768px) {
     transform: rotate(-2deg);
     padding: 3pc;
   }
 
-  @keyframes borderColor {
-    ${gradientKeyframeRules.join('\n')}
+  @keyframes identStreaks {
+    50% {
+      background-position: 100% 0%, 0% 100%, 0% 0%, 100% 100%;
+    }
   }
 `;
 
