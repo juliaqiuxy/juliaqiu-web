@@ -139,33 +139,13 @@ const Greeting = () => (
         </NetflixAnchor>
         {', '}
         I lead a hybrid product and platform engineering team focused on
-        building agentic systems and reimagining how humans and agents work
+        developing agentic systems and reimagining how humans and agents work
         together to deliver localized experiences at a global scale.
-      </GreetingText>
-      <GreetingText>
-        Previously at Netflix, I was the engineering lead for
-        {' '}
-        <a
-          href="https://www.netflix.com/tudum"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Tudum
-        </a>
-        {' and '}
-        <a
-          href="https://www.netflix.com/house"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Netflix House
-        </a>
-        , both of which I helped build from the ground up.
       </GreetingText>
       <GreetingText>
         I’m most energized by uncharted territory, where the problems are
         complex, the possibilities are wide open and we have the opportunity to
-        build something fundamentally different.
+        create something fundamentally different.
       </GreetingText>
 
       <GreetingText>
@@ -178,10 +158,10 @@ const Greeting = () => (
         >
           Jake Murzy
         </a>
-        {' '}
-        and I contribute to open source projects, wine tasting, snowboarding,
-        ice skating, surfing Linda Mar, sailing, golfing and traveling the
-        world.
+        {', '}
+        and I contribute to open source projects and enjoy wine tasting,
+        snowboarding, ice skating, surfing Linda Mar, sailing, golfing, and
+        traveling the world.
         {' '}
         <strong>Fun fact:</strong>
         {' '}
