@@ -6,15 +6,16 @@ import XIcon from './images/x.svg';
 import NetflixIcon from './images/netflix.svg';
 
 const netflixIdentGradient = `
-  #0071eb 0%,
-  #2d46ff 12%,
-  #5b2eff 24%,
-  #b81dda 36%,
-  #f6127a 48%,
-  #e50914 62%,
-  #ff3d57 74%,
-  #ff6b00 87%,
-  #ffd60a 100%
+  #e50914 0%,
+  #ff3d57 12%,
+  #ff6b00 24%,
+  #ffd60a 36%,
+  #f6127a 50%,
+  #b81dda 64%,
+  #5b2eff 76%,
+  #2d46ff 88%,
+  #0071eb 94%,
+  #e50914 100%
 `;
 
 const Container = styled.div`
@@ -35,21 +36,28 @@ const Container = styled.div`
 `;
 
 const DashedRotatedContainer = styled.div`
-  background-image:
-    linear-gradient(to right, ${netflixIdentGradient}),
-    linear-gradient(to left, ${netflixIdentGradient}),
-    linear-gradient(to bottom, ${netflixIdentGradient}),
-    linear-gradient(to top, ${netflixIdentGradient});
-  background-position: 0% 0%, 100% 100%, 0% 100%, 100% 0%;
-  background-repeat: no-repeat;
-  background-size: 300% 2px, 300% 2px, 2px 300%, 2px 300%;
-
+  position: relative;
   padding: 16px;
 
-  animation-name: identStreaks;
-  animation-duration: 8s;
-  animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-  animation-iteration-count: infinite;
+  &::before {
+    --ident-angle: 0deg;
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: conic-gradient(
+      from var(--ident-angle),
+      ${netflixIdentGradient}
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: identStreaks 8s linear infinite;
+  }
 
   @media only screen and (min-width: 768px) {
     transform: rotate(-2deg);
@@ -57,9 +65,15 @@ const DashedRotatedContainer = styled.div`
   }
 
   @keyframes identStreaks {
-    50% {
-      background-position: 100% 0%, 0% 100%, 0% 0%, 100% 100%;
+    to {
+      --ident-angle: 360deg;
     }
+  }
+
+  @property --ident-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
   }
 `;
 
@@ -120,12 +134,7 @@ const Greeting = () => (
   <Container>
     <DashedRotatedContainer>
       <GreetingText>
-        Hi, I’m Julia, an engineering leader based in San Francisco. I love
-        the messy, exhilarating work of turning a bold idea into something real
-        and getting it into people’s hands.
-      </GreetingText>
-      <GreetingText>
-        At
+        Hi, I’m Julia, a San Francisco-based engineering leader at
         {' '}
         <NetflixAnchor
           href="https://www.netflix.com"
@@ -138,7 +147,7 @@ const Greeting = () => (
           Netflix
         </NetflixAnchor>
         {', '}
-        I lead a hybrid product and platform engineering team focused on
+        where I lead a hybrid product and platform engineering team focused on
         developing agentic systems and reimagining how humans and agents work
         together to deliver localized experiences at a global scale.
         {' '}
